@@ -13,3 +13,7 @@ wheels/
 # Development tools
 .mypy_cache/
 .pytest_cache/
+
+# Personal VS Code settings, with shared extension recommendations
+.vscode/*
+!.vscode/extensions.json

@@ -30,8 +30,12 @@ uv run pylist
 The first command installs the locked dependencies in `.venv`. The project
 uses Python 3.12 by default. The starter prints `Hello from pylist!`.
 
-In VS Code, install the recommended Python and Ruff extensions. If prompted
-for an interpreter, select the one in `.venv`.
+In VS Code, install the recommended Python and Ruff extensions and select
+the interpreter in `.venv`. Run **Python: Configure Tests** from the Command
+Palette, choose **pytest**, then select **tests**. These settings stay local.
+
+Add tests in `tests/test_*.py` using functions named `test_*`. Run
+`uv run --locked pytest --collect-only` to see which tests CI will find.
 
 ## Take an issue from Ready to Done
 
