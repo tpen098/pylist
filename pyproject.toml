@@ -4,7 +4,8 @@ version = "0.1.0"
 description = "A step-by-step Python project for learning programming by building a music player."
 readme = "README.md"
 authors = [
-    { name = "tpen098", email = "stephen.singer.098@gmail.com" }
+    { name = "tpen098", email = "stephen.singer.098@gmail.com" },
+    { name = "diontanjj" },
 ]
 requires-python = ">=3.12"
 dependencies = []
