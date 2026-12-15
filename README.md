@@ -43,6 +43,16 @@ errors, sorts imports, and formats code.
 | `uv run ruff check --fix` | Apply available safe fixes |
 | `uv run ruff format` | Format Python files |
 | `uv run ruff format --check` | Check formatting without editing files |
+| `uv run mypy src tests` | Check Python types |
+| `uv run pytest` | Run the tests |
+| `uv build` | Build the source distribution and wheel |
+
+### Submit a change
+
+Choose an issue on the [project board](https://github.com/users/tpen098/projects/1/views/2)
+and create a branch from `master`. Open a pull request against `master` and
+include `Closes #1` in the description, replacing 1 with your issue number.
+GitHub runs the checks above and requests review from @tpen098.
 
 ### VS Code
 

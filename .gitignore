@@ -9,3 +9,7 @@ wheels/
 # Virtual environments
 .venv
 .ruff_cache/
+
+# Development tools
+.mypy_cache/
+.pytest_cache/
