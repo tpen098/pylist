@@ -1,65 +1,110 @@
 # Pylist
 
-Learn Python by building a music player, one feature at a time. Start with a
-dictionary that describes one song. Over [56 milestones](TODO.md), turn that
-song into a collection, build playlists, and eventually play real audio.
+Build a Python music player one issue at a time. Start with a single song
+and grow the same application into a player that manages playlists and plays audio.
 
-## Run Pylist
+Use the [project board](https://github.com/users/tpen098/projects/1/views/2)
+to choose work and track progress. Browse the
+[curriculum](https://github.com/users/tpen098/projects/1/views/1) for lesson
+order and [TODO.md](TODO.md) for the full list of exercises. Track progress
+across the eight [milestones](https://github.com/tpen098/pylist/milestones).
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run
-these commands from the repository root.
+## Set up the project
+
+Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+Accept the GitHub collaborator invitation before pushing your first branch.
+If you haven't cloned the repository yet, run
+
+```sh
+git clone https://github.com/tpen098/pylist.git
+cd pylist
+```
+
+From the repository root, install dependencies and start the player.
 
 ```sh
 uv sync --locked
 uv run pylist
 ```
 
-The first command creates a local virtual environment in `.venv` and installs
-the versions recorded in `uv.lock`. The project uses Python 3.12 by default.
-You can run commands with `uv run` without activating the environment.
+The first command installs the locked dependencies in `.venv`. The project
+uses Python 3.12 by default. The starter prints `Hello from pylist!`.
 
-The starter program prints `Hello from pylist!`. No music files or API keys
-are needed to begin.
+In VS Code, install the recommended Python and Ruff extensions. If prompted
+for an interpreter, select the one in `.venv`.
 
-## Build your first feature
+## Take an issue from Ready to Done
 
-Open [Milestone 01](TODO.md#01-my-first-song-variables-and-dictionaries) and
-edit `main()` in [src/pylist/__init__.py](src/pylist/__init__.py). Replace the
-greeting with the title, artist, and duration of a song you like. Run
-`uv run pylist` again to see your changes.
+### 1. Choose an issue
 
-Check off each task in [TODO.md](TODO.md) as you finish it. Later milestones
-revisit earlier code. For example, in Milestone 03 you'll replace the song
-dictionaries with instances of a `Song` class.
+The project owner moves issues from **Backlog** to **Ready**. Pick a ready
+issue, check its prerequisites, assign yourself, and move it to **In Progress**.
+Use the issue's checklist to track what you've completed.
 
-## Check your code
+### 2. Create a branch
 
-Ruff is included as a development dependency. It checks for common Python
-errors, sorts imports, and formats code.
+Start each issue from an up-to-date `master`. For example, for
+[#1, My First Song](https://github.com/tpen098/pylist/issues/1), run
 
-| Command | What it does |
-| --- | --- |
-| `uv run ruff check` | Report lint issues and unsorted imports |
-| `uv run ruff check --fix` | Apply available safe fixes |
-| `uv run ruff format` | Format Python files |
-| `uv run ruff format --check` | Check formatting without editing files |
-| `uv run mypy src tests` | Check Python types |
-| `uv run pytest` | Run the tests |
-| `uv build` | Build the source distribution and wheel |
+```sh
+git switch master
+git pull --ff-only
+git switch -c feature/1-my-first-song
+```
 
-### Submit a change
+Use the issue number and a short description in the branch name. Keep each
+branch focused on one issue.
 
-Choose an issue on the [project board](https://github.com/users/tpen098/projects/1/views/2)
-and create a branch from `master`. Open a pull request against `master` and
-include `Closes #1` in the description, replacing 1 with your issue number.
-GitHub runs the checks above and requests review from @tpen098.
+### 3. Write and check your code
 
-### VS Code
+Application code lives in [`src/pylist/`](src/pylist/) and tests live in
+[`tests/`](tests/). For the first issue, edit `main()` in
+[`src/pylist/main.py`](src/pylist/main.py). The command `uv run pylist`
+calls this function through the entry point in [`pyproject.toml`](pyproject.toml).
 
-Open the repository folder and install the recommended Python and Ruff
-extensions. The workspace uses `.venv`, formats Python files on save, and
-sorts imports on explicit saves. If VS Code already has a different interpreter
-selected, run **Python: Select Interpreter** and choose the one in `.venv`.
+Run the application to check your changes, then run the same checks as CI.
+
+```sh
+uv run pylist
+uv sync --locked
+uv run --locked ruff check
+uv run --locked ruff format --check
+uv run --locked mypy src tests
+uv run --locked pytest
+uv build
+```
+
+Use `uv run ruff check --fix` to apply safe lint fixes and `uv run ruff format`
+to format the code. Review the changes before committing. If you add a
+dependency with `uv add`, commit both `pyproject.toml` and `uv.lock`.
+
+### 4. Commit and push
+
+Review your changes and stage only the files that belong to the issue.
+For issue #1, that might look like this.
+
+```sh
+git status
+git diff
+git add src/pylist/main.py
+git diff --staged
+git commit -m "Display song details from a dictionary"
+git push -u origin HEAD
+```
+
+### 5. Open a pull request
+
+Open a pull request against `master` and move the issue to **In Review**.
+Describe what changed, how you tested it, and what the reviewer should see.
+Include `Closes #1` in the description, replacing `1` with your issue number.
+
+GitHub runs [Python checks](.github/workflows/ci.yml) and requests review
+from [@tpen098](.github/CODEOWNERS). Push revisions to the same branch.
+Keep it up to date with `master`, resolve review conversations, and get
+approval on the latest changes before merging.
+
+Merging the pull request closes the linked issue and moves it to **Done**.
+Choose your next issue from **Ready** and start a fresh branch.
 
 ## License
 
