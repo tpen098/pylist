@@ -6,7 +6,7 @@ and grow the same application into a player that manages playlists and plays aud
 Use the [project board](https://github.com/users/tpen098/projects/1/views/2)
 to choose work and track progress. Browse the
 [curriculum](https://github.com/users/tpen098/projects/1/views/1) for lesson
-order and [TODO.md](TODO.md) for the full list of exercises. Track progress
+order and [TODO.md](TODO.md) for a list of every issue. Track progress
 across the eight [milestones](../../milestones).
 
 ## Set up the project
