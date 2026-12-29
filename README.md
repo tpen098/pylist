@@ -22,6 +22,11 @@ git clone https://github.com/<your-username>/pylist.git
 cd pylist
 ```
 
+Creating your copy starts the **Course setup** workflow, which copies every
+course issue, label and milestone into your repository. Check the **Actions**
+tab after a minute. If it didn't run, open **Course setup** there and choose
+**Run workflow**. Running it again only adds what's missing.
+
 In your copy, open **Settings**, then **Collaborators**, and add `tpen098`.
 Pull requests then request review from `tpen098` through
 [`CODEOWNERS`](.github/CODEOWNERS).
