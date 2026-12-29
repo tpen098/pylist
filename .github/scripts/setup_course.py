@@ -6,11 +6,13 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
 
 API = "https://api.github.com"
 FOOTER = re.compile(r"\n*---\n_[^\n]*_\s*\Z")
+REMOVED_LABELS = ("enhancement",)
 
 
 def request(method: str, path: str, data: dict[str, Any] | None = None) -> Any:
@@ -58,6 +60,16 @@ def copy_labels(source: str, target: str, dry_run: bool) -> None:
                     "description": label["description"] or "",
                 },
             )
+
+
+def remove_labels(source: str, target: str, dry_run: bool) -> None:
+    kept = {label["name"] for label in list_all(f"/repos/{source}/labels")}
+    for label in list_all(f"/repos/{target}/labels"):
+        if label["name"] in REMOVED_LABELS and label["name"] not in kept:
+            print(f"Remove label: {label['name']}")
+            if not dry_run:
+                name = urllib.parse.quote(label["name"])
+                request("DELETE", f"/repos/{target}/labels/{name}")
 
 
 def copy_milestones(source: str, target: str, dry_run: bool) -> dict[str, int]:
@@ -128,6 +140,7 @@ def main() -> int:
         return 0
     try:
         copy_labels(source, target, dry_run)
+        remove_labels(source, target, dry_run)
         milestones = copy_milestones(source, target, dry_run)
         copy_issues(source, target, milestones, dry_run)
     except urllib.error.HTTPError as error:
