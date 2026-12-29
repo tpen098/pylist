@@ -22,6 +22,10 @@ git clone https://github.com/<your-username>/pylist.git
 cd pylist
 ```
 
+In your copy, open **Settings**, then **Collaborators**, and add `tpen098`.
+Pull requests then request review from `tpen098` through
+[`CODEOWNERS`](.github/CODEOWNERS).
+
 From the repository root, install dependencies and start the player.
 
 ```sh
