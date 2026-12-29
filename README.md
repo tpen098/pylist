@@ -7,16 +7,18 @@ Use the [project board](https://github.com/users/tpen098/projects/1/views/2)
 to choose work and track progress. Browse the
 [curriculum](https://github.com/users/tpen098/projects/1/views/1) for lesson
 order and [TODO.md](TODO.md) for the full list of exercises. Track progress
-across the eight [milestones](https://github.com/tpen098/pylist/milestones).
+across the eight [milestones](../../milestones).
 
 ## Set up the project
 
 Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/).
-Accept the GitHub collaborator invitation before pushing your first branch.
-If you haven't cloned the repository yet, run
+
+On GitHub, choose **Use this template**, then **Create a new repository**
+under your own account. Work in your copy, never in the original.
+Clone your copy, replacing `<your-username>` with your GitHub username.
 
 ```sh
-git clone https://github.com/tpen098/pylist.git
+git clone https://github.com/<your-username>/pylist.git
 cd pylist
 ```
 
@@ -48,7 +50,7 @@ Use the issue's checklist to track what you've completed.
 ### 2. Create a branch
 
 Start each issue from an up-to-date `master`. For example, for
-[#1, My First Song](https://github.com/tpen098/pylist/issues/1), run
+[#1, My First Song](../../issues/1), run
 
 ```sh
 git switch master
