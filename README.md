@@ -26,6 +26,9 @@ In your copy, open **Settings**, then **Collaborators**, and add `tpen098`.
 Pull requests then request review from `tpen098` through
 [`CODEOWNERS`](.github/CODEOWNERS).
 
+Add yourself to `authors` in [`pyproject.toml`](pyproject.toml) and commit
+that change on its own.
+
 From the repository root, install dependencies and start the player.
 
 ```sh
