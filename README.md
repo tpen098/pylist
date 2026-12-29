@@ -3,11 +3,10 @@
 Build a Python music player one issue at a time. Start with a single song
 and grow the same application into a player that manages playlists and plays audio.
 
-Use the [project board](https://github.com/users/tpen098/projects/1/views/2)
-to choose work and track progress. Browse the
-[curriculum](https://github.com/users/tpen098/projects/1/views/1) for lesson
-order and [TODO.md](TODO.md) for a list of every issue. Track progress
-across the eight [milestones](../../milestones).
+Use your copy's [project board](../../projects) to choose work and track
+progress, and its curriculum view for lesson order. See [TODO.md](TODO.md)
+for a list of every issue, and track progress across the eight
+[milestones](../../milestones).
 
 ## Set up the project
 
@@ -26,6 +25,10 @@ Creating your copy starts the **Course setup** workflow, which copies every
 course issue, label and milestone into your repository. Check the **Actions**
 tab after a minute. If it didn't run, open **Course setup** there and choose
 **Run workflow**. Running it again only adds what's missing.
+
+Then open issue **00. Set up your board** and follow its steps. Closing it
+starts the **Board setup** workflow, which copies the course board into your
+account and adds every course issue to it.
 
 In your copy, open **Settings**, then **Collaborators**, and add `tpen098`.
 Pull requests then request review from `tpen098` through
